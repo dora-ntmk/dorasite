@@ -9,9 +9,10 @@ interface Props {
 	description: string;
 	color: string;
 	isDisable?: boolean;
+	fill?: boolean;
 }
 
-const { link, logo, title, description, color, isDisable = false } = Astro.props;
+const { link, logo, title, description, color, isDisable = false, fill = false } = Astro.props;
 ---
 
 <a href={isDisable ? undefined : link}
@@ -23,7 +24,8 @@ const { link, logo, title, description, color, isDisable = false } = Astro.props
 		// isDisableにより分岐
 		isDisable
 			? "bg-gray-200 ring-gray-400 opacity-50"
-			: "ring-gray-200 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--btn-color)]/5 [@media(hover:hover)_and_(pointer:fine)]:hover:ring-[var(--btn-color)]"
+			: "ring-gray-200",
+		fill ? "bg-[var(--btn-color)] text-white [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#04503A] [@media(hover:hover)_and_(pointer:fine)]:hover:ring-[#0ABF7F] [@media(hover:hover)_and_(pointer:fine)]:hover:ring-[#04503A]" : "[@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--btn-color)]/5 [@media(hover:hover)_and_(pointer:fine)]:hover:ring-[var(--btn-color)]",
 	]}
 >
 	<div class="logo flex items-center">
@@ -31,6 +33,9 @@ const { link, logo, title, description, color, isDisable = false } = Astro.props
 	</div>
 	<div class="description mr-3">
 		 <h1 class="text-lg font-bold mt-2">{title}</h1>
-		<p class="text-sm text-gray-500 mb-2.5">{description}</p>
+		<p class:list={[
+			"text-sm text-gray-500 mb-2.5",
+			fill ? "text-white" : "",
+			]}>{description}</p>
 	</div>
 </a>

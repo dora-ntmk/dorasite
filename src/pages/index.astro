@@ -8,6 +8,8 @@ import Documents from "../components/Documents.astro";
 import Links from "../components/Links.astro";
 import MoreProfile from "../components/MoreProfile.astro";
 
+import icon_right from "../icons/icon_right.svg"
+
 import x_logo from "../logos/x-logo.svg";
 import discord_logo from "../logos/discord-logo.svg";
 import github_logo from "../logos/github-logo.svg";
@@ -16,6 +18,7 @@ import zenn_logo from "../logos/zenn-logo.svg";
 import youtube_logo from "../logos/youtube-logo.svg";
 
 const links = [
+	{ link: "https://natamoko.jp", logo: icon_right, title: "新サイトはこちら", description: "こちらは旧サイトです。以下は2026/12/14時点の情報です。", color: "#009b67", fill: true },
 	{ link: "https://x.com/dora_natamoko", logo: x_logo, title: "@dora_natamoko", description: "日常と創作のツイートをぼちぼちやってます", color: "#26A7DE" },
 	{ link: "https://github.com/dora-ntmk", logo: github_logo, title: "dora-ntmk", description: "あんまり草は生やせてません", color: "#000000" },
 	{ link: "https://qiita.com/dora-ntmk", logo: qiita_logo, title: "@dora-ntmk", description: "たまーに書きます", color: "#55C500" },
